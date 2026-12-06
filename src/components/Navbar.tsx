@@ -4,13 +4,13 @@ import { Button, buttonVariants } from '@/components/ui/button'
 import { MenuToggleIcon } from '@/components/ui/menu-toggle-icon'
 import { useScroll } from '@/components/ui/use-scroll'
 import { cn } from '@/lib/utils'
+import { recruitment } from '@/data/content'
 
 const links = [
   { label: 'Home',       href: '/' },
   { label: 'About',      href: '/about' },
   { label: 'Learning',   href: '/learning' },
   { label: 'Production', href: '/production' },
-  { label: 'Apps',       href: '/apps' },
 ]
 
 const GUTTER = 'clamp(20px, 5vw, 72px)'
@@ -87,7 +87,7 @@ export default function Navbar() {
             className={cn(buttonVariants({ variant: 'default', size: 'default' }), 'nav-apply-btn ml-1 rounded-full px-5')}
             style={{ fontFamily: '"Comfortaa", cursive', fontSize: '14px' }}
           >
-            Apply Now
+            {recruitment.open ? 'Apply Now' : 'Apply'}
           </NavLink>
         </div>
 
@@ -135,7 +135,7 @@ export default function Navbar() {
               className={cn(buttonVariants({ variant: 'default' }), 'mt-4 h-12 w-full rounded-full text-[15px]')}
               style={{ fontFamily: '"Comfortaa", cursive' }}
             >
-              Apply Now
+              {recruitment.open ? 'Apply Now' : 'Apply'}
             </NavLink>
           </div>
         </div>

@@ -63,7 +63,7 @@ export default function Landing() {
             <NavLink to="/apply" className="button" style={{ fontFamily: '"Comfortaa", cursive' }}>
               <h4>Apply Now</h4>
             </NavLink>
-            <NavLink to="/apps" className="landing-secondary-link">
+            <NavLink to="/production#apps" className="landing-secondary-link">
               See our work →
             </NavLink>
           </motion.div>

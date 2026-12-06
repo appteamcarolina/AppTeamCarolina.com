@@ -12,7 +12,7 @@ export default function AppProducts() {
     <div id="apps" className="section">
       <SectionHeading title="What We Build." />
       <ProductShowcase
-        summary="Our teams and apps span accessibility, education, and personal finance, serving students, communities, and real users in different ways."
+        summary="Apps for accessibility, student finance, education, and local communities."
       />
     </div>
   )

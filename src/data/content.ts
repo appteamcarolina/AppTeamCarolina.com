@@ -781,7 +781,7 @@ export const apps: App[] = [
     started: 'Started Spring 2022',
     description: "Centible helps college students manage their finances by syncing with their bank to track spending and sort transactions into custom categories.",
     link: 'https://centible.app/',
-    linkLabel: 'Try it out!',
+    linkLabel: 'Visit centible.app',
     cardClass: 'mobile-card-margin-1',
   },
   {
@@ -793,7 +793,7 @@ export const apps: App[] = [
     started: 'Started Fall 2021',
     description: "Bubbly is an iPad game with targeted brain training exercises to help improve vision in kids and teens with Cortical Visual Impairment (CVI), a condition caused by brain damage that disrupts how visual information is processed.",
     link: '/bubbly',
-    linkLabel: 'Tell me more!',
+    linkLabel: 'Visit the Bubbly site',
     cardClass: 'mobile-card-margin-2 third',
   },
   {
@@ -964,3 +964,11 @@ export const socials: Social[] = [
     alt: 'Email',
   },
 ]
+
+// Recruitment switch: flip `open` to true when applications go live, and every
+// Apply / Sign up button across the site turns back on.
+export const recruitment = {
+  open: false,
+  season: 'Fall 2026',
+  reopens: 'Applications reopen in the spring.',
+}

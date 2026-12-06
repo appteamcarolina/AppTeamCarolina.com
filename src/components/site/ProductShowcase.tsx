@@ -17,7 +17,7 @@ interface ProductShowcaseProps {
 const appMeta: Record<string, { summary: string; availability: string[] }> = {
   Luminary: {
     summary: 'Luminary helps people navigate campus more confidently by focusing on accessibility barriers, route clarity, and shared reporting.',
-    availability: ['iPhone', 'Beta testing'],
+    availability: ['iPhone', 'On the App Store'],
   },
   Centible: {
     summary: 'Centible is a student finance app built to make spending easier to understand and day-to-day money habits easier to manage.',
@@ -37,18 +37,10 @@ const appMeta: Record<string, { summary: string; availability: string[] }> = {
   },
 }
 
-function getTagTone(label: string) {
-  if (label === 'iPhone' || label === 'iPad') return 'home-app-feature__tag--device'
-  if (label === 'On the App Store' || label === 'App Store') return 'home-app-feature__tag--store'
-  if (label === 'Beta testing') return 'home-app-feature__tag--beta'
-  return ''
-}
-
 export default function ProductShowcase({
   summary,
   exploreLabel = 'Explore all apps',
-  exploreTo = '/apps',
-  eyebrow = 'Product preview',
+  exploreTo = '/production#apps',
   className,
 }: ProductShowcaseProps) {
   const [activeIndex, setActiveIndex] = useState(0)
@@ -91,32 +83,26 @@ export default function ProductShowcase({
               <img className="card-img-top" src={activeApp.coverSrc} alt={activeApp.coverAlt} />
             </div>
             <div className="home-app-feature__content">
-              <p className="home-app-feature__eyebrow">{eyebrow}</p>
               <h3 className="home-app-feature__title">
                 <img className="apps-icon icon" src={activeApp.iconSrc} alt={activeApp.iconAlt} />
                 {activeApp.name}
               </h3>
-              <p className="home-app-feature__started">{activeApp.started}</p>
-              <div className="home-app-feature__tags">
-                {appMeta[activeApp.name]?.availability.map((item) => (
-                  <span key={item} className={cn('home-app-feature__tag', getTagTone(item))}>{item}</span>
-                ))}
-              </div>
+              <p className="x-meta">
+                {[...(appMeta[activeApp.name]?.availability ?? []), activeApp.started].join(' · ')}
+              </p>
               <p className="home-app-feature__text">{appMeta[activeApp.name]?.summary ?? activeApp.description}</p>
               <div className="home-app-feature__actions">
-                <NavLink to="/apps" className="landing-secondary-link">Learn more</NavLink>
                 {activeApp.link ? (
                   <a
                     href={activeApp.link}
                     target={activeApp.link.startsWith('http') ? '_blank' : undefined}
                     rel={activeApp.link.startsWith('http') ? 'noopener noreferrer' : undefined}
-                    className="button secondary"
+                    className="x-link"
                   >
-                    {activeApp.linkLabel}
+                    {activeApp.linkLabel} →
                   </a>
-                ) : (
-                  <NavLink to="/apps" className="button secondary">See product details</NavLink>
-                )}
+                ) : null}
+                <NavLink to="/production#apps" className="x-link">Team and details →</NavLink>
               </div>
             </div>
           </motion.div>
@@ -136,7 +122,7 @@ export default function ProductShowcase({
       </Reveal>
 
       <Reveal className="home-section-actions" delay={0.12}>
-        <NavLink to={exploreTo} className="landing-secondary-link">{exploreLabel}</NavLink>
+        <NavLink to={exploreTo} className="x-link">{exploreLabel} →</NavLink>
       </Reveal>
     </>
   )
