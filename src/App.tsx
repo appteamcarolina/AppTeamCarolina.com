@@ -4,8 +4,8 @@
  * Route map:
  *   /                          → HomePage
  *   /about                     → AboutPage
- *   /teams                     → TeamsPage
- *   /apps                      → AppsPage
+ *   /teams                     → redirect to / (old page, duplicated Learning/Production)
+ *   /apps                      → redirect to /production#apps (apps live on Production)
  *   /apply                     → ApplyPage
  *   /bubbly                    → BubblyPage (micro-site)
  *   /bubbly/privacy            → BubblyPrivacyPage
@@ -14,13 +14,11 @@
  *   /bootcamp-announcement     → BootcampAnnouncementPage (archived)
  */
 
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import ScrollToTop from "./components/ScrollToTop";
 
 import HomePage from "./pages/home/HomePage";
 import AboutPage from "./pages/about/AboutPage";
-import TeamsPage from "./pages/teams/TeamsPage";
-import AppsPage from "./pages/apps/AppsPage";
 import ApplyPage from "./pages/apply/ApplyPage";
 import LearningPage from "./pages/learning/LearningPage";
 import ProductionPage from "./pages/production/ProductionPage";
@@ -40,8 +38,8 @@ export default function App() {
         <Route path="/about" element={<AboutPage />} />
         <Route path="/learning" element={<LearningPage />} />
         <Route path="/production" element={<ProductionPage />} />
-        <Route path="/teams" element={<TeamsPage />} />
-        <Route path="/apps" element={<AppsPage />} />
+        <Route path="/teams" element={<Navigate to="/" replace />} />
+        <Route path="/apps" element={<Navigate to="/production#apps" replace />} />
         <Route path="/apply" element={<ApplyPage />} />
 
         <Route path="/bubbly" element={<BubblyLayout />}>

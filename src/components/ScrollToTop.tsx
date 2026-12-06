@@ -9,7 +9,13 @@ export default function ScrollToTop() {
       window.history.scrollRestoration = 'manual'
     }
 
-    if (hash) return
+    if (hash) {
+      // Links like /production#apps: wait for the page to render, then scroll to the section.
+      requestAnimationFrame(() => {
+        document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      })
+      return
+    }
 
     const html = document.documentElement
     const body = document.body

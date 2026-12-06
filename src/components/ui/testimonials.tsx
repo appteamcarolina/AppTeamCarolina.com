@@ -24,7 +24,7 @@ type TestimonialSectionProps = {
 
 export default function TestimonialSection({
   title = 'Why We Do It.',
-  intro = 'We built App Team to make serious work feel collaborative, human, and worth caring about.',
+  intro,
   testimonials = [],
   quote,
   authors = [],
@@ -35,11 +35,13 @@ export default function TestimonialSection({
     <section className="section">
       <SectionHeading title={title} />
 
-      <Reveal delay={0.04}>
-        <div className="about-founders-message">
-          <p>{intro}</p>
-        </div>
-      </Reveal>
+      {intro ? (
+        <Reveal delay={0.04}>
+          <div className="about-founders-message">
+            <p>{intro}</p>
+          </div>
+        </Reveal>
+      ) : null}
 
       {singleTestimonial ? (
         <motion.blockquote
